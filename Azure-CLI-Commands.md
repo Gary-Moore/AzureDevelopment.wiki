@@ -2,27 +2,71 @@
 
 ## General
 
-Login to azure
+#### Login to azure
 
 ```
 az login 
 az login -u <username> -p <password>
 ```
 
-login with service principal
+#### login with service principal
 
 ```
 az login --service-principal -u <user> -p <password-or-cert> --tenant <tenant>
 ```
 
-Set Subscription
+#### Set Subscription
 
 `az set subscription`
 
+
 ## VM management
 
-Search for VM images
+#### Search for VM images
 
 ```
 az vm image list -all <search term> -o table
+```
+#### Create a VM
+```
+az vm create \
+    --resource-group myResourceGroup \
+    --name myVM \
+    --image win2016datacenter \
+    --admin-username azureuser \
+    --admin-password $AdminPassword \
+    --size Standard_DS2_v2
+    --no-wait
+```
+#### Get vm details
+
+```
+az vm show -g myResourceGroup -n myVm -d
+
+```
+
+#### Open Port on VM
+
+```
+ az vm open-port \
+    --port 80 \
+    --resource-group myResourceGroup \
+    --name myVM
+
+```
+
+#### Run an extenstion set
+```
+# Start a CustomScript extension to use a simple bash script to update, download and install WordPress and MySQL 
+az vm extension set \
+   --name DSC \
+   --publisher Microsoft.Powershell \
+   --version 2.19 \
+   --vm-name myVM \
+   --resource-group myResourceGroup \
+   --settings '{"ModulesURL":"https://github.com/Azure/azure-quickstart-templates/raw/master/dsc-extension-iis-server-windows-vm/ContosoWebsite.ps1.zip", "configurationFunction": "ContosoWebsite.ps1\\ContosoWebsite", "Properties": {"MachineName": "myVM"} }'
+```
+#### Deallocate a VM
+```
+az vm deallocate -g MyResourceGroup -n myVM
 ```
