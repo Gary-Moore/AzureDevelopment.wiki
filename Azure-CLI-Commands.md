@@ -70,3 +70,13 @@ az vm extension set \
 ```
 az vm deallocate -g MyResourceGroup -n myVM
 ```
+
+## Storage containers
+#### Create a blob storage container
+```
+az storage container create -n myContainerName --public-access off
+```
+#### Upload a file to blob storage
+```
+az storage blob upload -c myContainerName -f fileToUpload -n blobName
+```
