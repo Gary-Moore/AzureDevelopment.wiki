@@ -92,3 +92,11 @@ az storage queue create -n myQueueName
 ```
 az storage message put --content "Hello World" -q queueName
 ```
+#### Get Message
+```
+az storage message get -q queueName --visiblity-timeOut 60 
+```
+#### Delete Message
+```
+az storage message delete -q queueName --id messageId --pop-receipt popReceipt
+```
