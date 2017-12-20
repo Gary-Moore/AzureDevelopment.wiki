@@ -80,3 +80,7 @@ az storage container create -n myContainerName --public-access off
 ```
 az storage blob upload -c myContainerName -f fileToUpload -n blobName
 ```
+#### Create SAS token for private storage access
+```
+az storage blob generate-sas -c myContainerName -n blobName --permissions r --expiry 2017-12-12T12:00Z
+```
