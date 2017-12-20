@@ -84,3 +84,11 @@ az storage blob upload -c myContainerName -f fileToUpload -n blobName
 ```
 az storage blob generate-sas -c myContainerName -n blobName --permissions r --expiry 2017-12-12T12:00Z
 ```
+#### Create Queue
+```
+az storage queue create -n myQueueName
+```
+#### Post Message
+```
+az storage message put --content "Hello World" -q queueName
+```
